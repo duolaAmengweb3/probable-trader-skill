@@ -1,0 +1,30 @@
+{
+  "name": "probable-trader",
+  "version": "1.0.0",
+  "description": "CLI for trading prediction markets on Probable Markets (BSC)",
+  "bin": {
+    "probable-trader": "bin/probable-trader.js"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "scripts/**/*.py",
+    "schemas/",
+    "requirements.txt"
+  ],
+  "keywords": [
+    "prediction-market",
+    "bsc",
+    "trading",
+    "cli",
+    "probable-markets"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/duolaAmengweb3/probable-trader-skill"
+  },
+  "engines": {
+    "node": ">=16"
+  }
+}
