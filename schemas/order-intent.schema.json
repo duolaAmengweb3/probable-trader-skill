@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Order Intent",
+  "description": "Input schema for placing an order on Probable Markets",
+  "type": "object",
+  "properties": {
+    "market_id": {
+      "type": "integer",
+      "description": "Market/Topic ID"
+    },
+    "token_id": {
+      "type": "string",
+      "description": "CTF ERC1155 token ID for the outcome to trade"
+    },
+    "side": {
+      "type": "string",
+      "enum": ["BUY", "SELL"],
+      "description": "Order side"
+    },
+    "price": {
+      "type": "string",
+      "description": "Price per token (0.001 to 0.999)",
+      "pattern": "^0\\.[0-9]{1,3}$"
+    },
+    "amount": {
+      "type": "string",
+      "description": "Amount in quote token (for BUY) or base token (for SELL), in token units"
+    },
+    "order_type": {
+      "type": "string",
+      "enum": ["limit", "market"],
+      "default": "limit",
+      "description": "Order type: limit (GTC) or market (IOC)"
+    }
+  },
+  "required": ["market_id", "token_id", "side", "price", "amount"],
+  "examples": [
+    {
+      "market_id": 42,
+      "token_id": "12345678901234567890",
+      "side": "BUY",
+      "price": "0.55",
+      "amount": "100",
+      "order_type": "limit"
+    }
+  ]
+}

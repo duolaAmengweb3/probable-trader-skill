@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Probable Markets Skill Configuration",
+  "description": "Configuration schema for the probable-trader skill",
+  "type": "object",
+  "properties": {
+    "host": {
+      "type": "string",
+      "description": "Probable Markets API host URL",
+      "default": "https://api.probable.markets"
+    },
+    "chain_id": {
+      "type": "integer",
+      "description": "BSC chain ID",
+      "default": 56,
+      "enum": [56]
+    },
+    "rpc_url": {
+      "type": "string",
+      "description": "BSC RPC endpoint URL (e.g. https://bsc-dataseed.binance.org)"
+    },
+    "api_key": {
+      "type": "string",
+      "description": "Probable Markets API key (from onboarding)"
+    },
+    "private_key": {
+      "type": "string",
+      "description": "EOA private key for signing (hex, with or without 0x prefix)",
+      "pattern": "^(0x)?[0-9a-fA-F]{64}$"
+    },
+    "multi_sig_addr": {
+      "type": "string",
+      "description": "Gnosis Safe proxy wallet address",
+      "pattern": "^0x[0-9a-fA-F]{40}$"
+    }
+  },
+  "required": [],
+  "additionalProperties": false,
+  "examples": [
+    {
+      "host": "https://api.probable.markets",
+      "chain_id": 56,
+      "rpc_url": "https://bsc-dataseed.binance.org",
+      "api_key": "your-api-key",
+      "private_key": "0x...",
+      "multi_sig_addr": "0x..."
+    }
+  ]
+}
